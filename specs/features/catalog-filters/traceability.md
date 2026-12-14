@@ -14,3 +14,5 @@
 | BS-11 | TD-CAT-08 | нет автотеста |
 | BS-11 | TD-CAT-09 | нет автотеста |
 | BS-11 | TD-CAT-10 | нет автотеста |
+| BS-9 | TD-CAT-11 | test_price_filter_min_above_max_returns_empty |
+| BS-9 | TD-CAT-12 | test_price_filter_negative_min_price_rejected |
