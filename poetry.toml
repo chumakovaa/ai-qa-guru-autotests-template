@@ -1,0 +1,10 @@
+[virtualenvs]
+in-project = true
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.pytest.ini_options]
+
+addopts = "-s"
+alluredir = "tests/allure-results"

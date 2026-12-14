@@ -1,0 +1,10 @@
+.pytest_cache/
+.pytest/
+.idea/
+.ruff_cache/
+
+.env.credentials
+
+node_modules
+
+/ todo.txt
