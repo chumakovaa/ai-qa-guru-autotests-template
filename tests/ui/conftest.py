@@ -3,8 +3,6 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 
 from bookstore import App
-from bookstore.api_client import BookShelfApi
-from bookstore.factories import BookFactory
 from core.entities.browser import Browser
 from core.config import Config
 from settings import settings
@@ -36,20 +34,6 @@ def browser_management():
     browser.close()
 
 
-@pytest.fixture(scope="session")
-def api():
-    client = BookShelfApi()
-    yield client
-    client.close()
-
-
 @pytest.fixture(scope="function")
 def app():
     return App()
-
-
-@pytest.fixture(scope="function")
-def books(api):
-    factory = BookFactory(api)
-    yield factory
-    factory.cleanup()

@@ -16,15 +16,13 @@ def test_unknown_book_returns_404(api):
 ```python
 @allure.title("Витрина: книга с остатком 0 - нет в наличии, купить нельзя")
 @pytest.mark.req("BS-5")
-def test_out_of_stock_book_cannot_be_bought(page, books):
-    book = books.create(stock=0)  # данные готовит API
-    library = LibraryPage(page).open()
+def test_out_of_stock_book_cannot_be_bought(app, books):
+    book = books.create(stock=0)
+    app.library_page.open()
 
-    library.search(book["title"])  # одно действие
+    app.library_page.search(book["title"])
 
-    card = library.card(book["title"])
-    expect(card.locator(".stock")).to_have_class("stock out")  # проверка из BS-5
-    expect(library.buy_button(card)).to_be_disabled()
+    app.library_page.card_should_be_out_of_stock(book["title"])
 ```
 
 ## Известный баг сервиса
