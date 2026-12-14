@@ -25,7 +25,7 @@ RULES = {
     "T003": "try/except в тесте глушит падение: для ожидаемой ошибки - pytest.raises или код ответа",
     "T004": 'нет маркера @pytest.mark.req("BS-x")',
     "T005": "маркер req ссылается на правило, которого нет в specs/requirements.md",
-    "T006": "в тесте нет ни одной проверки (assert, expect, pytest.raises, assert_*-хелпер)",  # TODO
+    "T006": "в тесте нет ни одной проверки (assert, expect, pytest.raises, assert_*-хелпер, should)",
     "T007": "условная логика в тесте (if): один тест - один сценарий, варианты через parametrize",
     "T008": "запрещенное слово или символ в заголовке Allure",
     "T009": 'заголовок Allure не по формуле "Объект: условие - результат"',
@@ -117,7 +117,7 @@ def has_check(func: ast.FunctionDef) -> bool:
             return True
         if isinstance(node, ast.Call):
             name = dotted(node).rsplit(".", 1)[-1]
-            if name in ("raises", "expect") or name.startswith(("assert_", "expect_")):
+            if name in ("raises", "expect") or name.startswith(("assert_", "expect_")) or "should" in name:
                 return True
     return False
 
