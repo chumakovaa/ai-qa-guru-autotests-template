@@ -6,7 +6,7 @@
 import allure
 import pytest
 
-from bookstore.asserts import assert_status
+from bookstore.asserts import assert_status, assert_validation_error
 
 pytestmark = [allure.epic("BookShelf API"), allure.feature("Учебные баги")]
 
@@ -20,3 +20,13 @@ def test_discount_subtracts_percent(api):
 
     assert_status(response, 200)
     assert response.json()["final_price"] == 800
+
+
+@allure.title("Вход: пароль короче 8 символов - ошибка 422 по полю password")
+@allure.issue("https://qahacking.up.railway.app/docs#/", "Учебный баг #3")
+@pytest.mark.known_bug
+@pytest.mark.req("BS-12")
+def test_login_short_password_rejected(api):
+    response = api.login(username="autotest_user", password="autotes")
+
+    assert_validation_error(response, "password")

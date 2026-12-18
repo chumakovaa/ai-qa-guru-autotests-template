@@ -69,3 +69,9 @@ class BookShelfApi:
             "/practice/discount",
             params={"price": price, "percent": percent},
         )
+
+    def login(self, username: str, password: str) -> httpx.Response:
+        body = {"username": username, "password": password}
+        return self._call(
+            f'Войти под логином "{username}"', "POST", "/practice/login", body=body
+        )
