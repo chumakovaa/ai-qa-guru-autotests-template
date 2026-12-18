@@ -14,11 +14,14 @@ dependencies = [
 
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["_bad_examples", ".*", "__pycache__", "node_modules"]
 addopts = "-m 'not known_bug'"
 markers = [
     "req(*rules): правило из specs/requirements.md (BS-x), которое проверяет тест",
     "known_bug: тест на известный баг сервиса, остается красным до исправления (tests/known_bugs/)",
 ]
+filterwarnings = ["ignore::DeprecationWarning"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
