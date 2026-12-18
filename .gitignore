@@ -9,4 +9,7 @@ __pycache__/
 
 node_modules
 
+allure-results
+allure-report
+
 / todo.txt

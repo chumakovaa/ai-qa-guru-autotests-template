@@ -117,7 +117,11 @@ def has_check(func: ast.FunctionDef) -> bool:
             return True
         if isinstance(node, ast.Call):
             name = dotted(node).rsplit(".", 1)[-1]
-            if name in ("raises", "expect") or name.startswith(("assert_", "expect_")) or "should" in name:
+            if (
+                name in ("raises", "expect")
+                or name.startswith(("assert_", "expect_"))
+                or "should" in name
+            ):
                 return True
     return False
 

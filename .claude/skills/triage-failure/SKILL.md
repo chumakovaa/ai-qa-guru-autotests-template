@@ -11,7 +11,7 @@ description: "Разбор упавших автотестов по резуль
 
 1. **Список падений скриптом** (детерминированно: имя, правило из маркера, сообщение):
    ```bash
-   python .agents/skills/triage-failure/scripts/failures.py allure-results
+   python .claude/skills/triage-failure/scripts/failures.py allure-results
    ```
    Результатов нет - прогон: `make test ARGS="--alluredir=allure-results"`.
 2. **По каждому падению** прочитай тест, правило BS-x и вложения шага в Allure: запрос и ответ для API, скриншот при падении для UI.

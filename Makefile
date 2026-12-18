@@ -2,7 +2,7 @@ PY ?= poetry run python
 
 RESULTS ?= tests/allure-results
 
-.PHONY: help install test test-api test-ui test-bugs lint contract skills design trace check report report-open doctor audit reads agent which-model
+.PHONY: help install test test-api test-ui test-bugs lint contract skills design trace adr check report report-open doctor audit reads agent which-model
 
 help: ## Показать цели
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
@@ -41,7 +41,10 @@ design: ## Формат тест-дизайна и трассировки во �
 trace: ## Покрытие требований тестами: какие BS-x чем проверены
 	$(PY) tools/trace.py
 
-check: skills design lint trace test ## Все проверки разом (контракт - отдельно: make contract)
+adr: ## Решения docs/adr: формат, поле "Чем проверяется", индекс
+	$(PY) tools/check_adr.py
+	
+check: skills design lint trace adr test ## Все проверки разом (контракт - отдельно: make contract)
 
 report: ## Отчет Allure 3 из allure-results/ и открыть его
 	npx allure generate $(RESULTS)

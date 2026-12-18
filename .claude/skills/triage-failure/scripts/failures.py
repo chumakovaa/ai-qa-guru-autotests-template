@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def requirement_of(classname: str, name: str) -> list[str]:
-    """BR из маркера req: читаем исходник теста по classname из JUnit."""
+    """BS из маркера req: читаем исходник теста по classname из JUnit."""
     path = Path(*classname.split(".")).with_suffix(".py")
     if not path.exists():
         return []
@@ -49,7 +49,7 @@ def from_allure(folder: Path) -> list[dict]:
     result = []
     for file in sorted(folder.glob("*-result.json")):
         data = json.loads(file.read_text("utf-8"))
-        if data.get("status") in ("failed", "broken"):
+        if data.get("status") in ("failed", "BSoken"):
             tags = [
                 l["value"] for l in data.get("labels", []) if l.get("name") == "tag"
             ]
@@ -57,7 +57,7 @@ def from_allure(folder: Path) -> list[dict]:
                 {
                     "test": data.get("fullName") or data.get("name"),
                     "kind": data["status"],
-                    "req": [t for t in tags if t.startswith("BR-")],
+                    "req": [t for t in tags if t.startswith("BS-")],
                     "title": data.get("name"),
                     "message": (
                         data.get("statusDetails", {}).get("message") or ""
@@ -83,7 +83,7 @@ def main() -> int:
     else:
         for item in failures:
             print(
-                f"[{item['kind']}] {item['test']}  {', '.join(item['req']) or 'нет BR'}"
+                f"[{item['kind']}] {item['test']}  {', '.join(item['req']) or 'нет BS'}"
             )
             print(
                 f"    {item['message'].splitlines()[0] if item['message'] else '(без сообщения)'}"

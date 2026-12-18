@@ -35,7 +35,9 @@ def test_price_filter_bounds_inclusive(api, books):
 @pytest.mark.req("BS-9")
 def test_price_filter_min_above_max_returns_empty(api, books):
     token = books.payload()["title"]
-    own_books = [books.create(title=f"{token} {price}", price=price) for price in (100, 200, 300)]
+    own_books = [
+        books.create(title=f"{token} {price}", price=price) for price in (100, 200, 300)
+    ]
     own_ids = [book["id"] for book in own_books]
 
     response = api.list_books(search=token, min_price=300, max_price=100, limit=100)
