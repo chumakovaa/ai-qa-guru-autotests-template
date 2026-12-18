@@ -24,7 +24,7 @@ test-ui: ## Только UI
 	$(PY) -m pytest tests/ui --alluredir=$(RESULTS) $(ARGS)
 
 test-bugs: ## Тесты на известные баги сервиса (красные, пока баг не исправлен)
-	$(PY) -m pytest tests/known_bug --alluredir=$(RESULTS) $(ARGS)
+	$(PY) -m pytest tests/known_bugs -m known_bug --alluredir=$(RESULTS) $(ARGS)
 
 lint: ## Линтер тестов
 	$(PY) tools/lint_tests.py $(ARGS)

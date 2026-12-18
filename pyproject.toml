@@ -13,6 +13,13 @@ dependencies = [
 ]
 
 
+[tool.pytest.ini_options]
+addopts = "-m 'not known_bug'"
+markers = [
+    "req(*rules): правило из specs/requirements.md (BS-x), которое проверяет тест",
+    "known_bug: тест на известный баг сервиса, остается красным до исправления (tests/known_bugs/)",
+]
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
